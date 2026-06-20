@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Rambo Shop</title>
+
+        <link rel="icon" type="image/png" href="logo.PNG">
+
+        <style>
+            *{
+            margin:0;
+            padding:0;
+            box-sizing: border-box;
+            font-family: 'segoe UI' ,sans-serif;
+            }
+
+            .oculto{
+                display: none;
+            }
+
+            .modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.9);
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+
+            .modal img{
+                max-width:90%;
+                max-height:90%;
+                border-radius:10px;
+                box-shadow:0 0 20px white;
+            }
+
+            body{
+                background: linear-gradient(135deg
+                , #000000, #050816, #0a1f44, #1d4ed8);
+
+                min-height: 100vh;
+                color: white;
+                padding: 30px;
+            }
+
+            .slogan{
+                color: #cbd5e1;
+                font-size: 14px;
+                margin-top: 10px;
+            }
+
+            /* HEADER */
+
+            header{
+                background: linear-gradient(-45deg, #000000, #0f172a, #111827, #1e3a8a, #312e81, 
+                #000000);
+
+                background-size: 400% 400%;
+                animation: elegante 10s ease infinite;
+
+                color:white;
+                text-align:center;
+                padding: 40px 20px;
+            }
+
+            @keyframes elegante{
+                0%{
+                    background-position: 0% 50%;
+                }
+                50%{
+                    background-position: 100% 50%;
+                }
+                100%{
+                    background-position: 0% 50%;
+                }
+            }
+
+
+            .titulo-principal{
+                text-shadow: 0 0 10px rgba(59, 130, 246, .5),
+                            0 0 20px rgba(59, 130, 146, .4);
+
+                background: linear-gradient(90deg, #ffffff, #60a5fa, #38bdf8);
+
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+
+                font-size: 60px;
+                font-weight: 900;
+
+            }
+
+            .subtitulo{
+                text-align: center;
+                color: #93c5fd;
+                margin-bottom: 30px;
+                font-size: 20px;
+            }
+
+
+            header p{
+                margin-top:1px;
+                font-size: 1.1rem;
+            }
+
+            .hero-btn{
+                display:inline-block;
+                margin-top: 20px;
+                background: white;
+                color:#2563eb;
+                padding:15px 30px;
+                border-radius: 30px;
+                font-weight: bold;
+                text-decoration: none;
+            }
+
+            /* BUSCADOR */
+
+            .contenedor-buscador{
+                display: flex;
+                justify-content: center;
+                margin-top: 15px;
+                margin-bottom: 15px;
+            }
+
+            #buscador{
+                display: block;
+                width: 400px;
+                height: 30px;
+                max-width: 80%;
+                padding: 12px 20px;
+                font-size: 18px;
+                border: 2px solid #3498db;
+                border-radius: 10px;
+            }
+
+            /* CATEGORIAS */
+
+            .categorias{
+                display: flex;
+                justify-content: center;
+                gap: 15px;
+                flex-wrap: wrap;
+                margin: 30px;
+            }
+
+            .categorias button{
+                border: none;
+                padding: 15px 25px;
+                border-radius: 10px;
+                font-size: 18px;
+                cursor: pointer;
+                color: white;
+                font-weight: bold;
+                transition: .3s;
+            }
+
+            .categorias button:hover{
+                transform:translateY(-5px);
+            }
+
+            .tenis{
+                background: #2563eb;
+            }
+            
+            .perfumes{
+                background: #e11d48;
+            }
+
+            .gorras{
+                background: linear-gradient(45deg, #18e14b, #14893f);
+                color: rgb(30, 228, 90);
+            }
+
+            /* PRODUCTOS */
+
+            .contenedor{
+                width:90%;
+                flex-wrap: wrap;
+                justify-content: center;
+                margin: auto;
+                max-width: 1200px;
+                display: flex;
+                grid-template-columns: repeat(auto-fit,minmax,(280px, 1fr));
+                gap: 20px;
+                padding-bottom: 50px;
+            }
+
+            .card{
+                width: 280px;
+                height: 450px;
+                background: white;
+                max-width: 350px;
+                margin: auto;
+                border-radius: 20px;
+                padding: 15px;
+                overflow: hidden;
+                box-shadow: 0 5px 15px rgba(0,0,0,.1);
+                transition: .3s;
+            }
+
+            .card:hover{
+                transform:translateY(-10px);
+            }
+
+            .card img{
+                width: 100%;
+                height: 220px;
+                object-fit: cover;
+                display: block;
+                border: 15px;
+                margin: auto;
+            } 
+
+            .info{
+                color: black;
+                padding: 20px;
+                justify-content: center;
+            }
+
+            .badge{
+                display: inline-block;
+                background: #ef4444;
+                color: white;
+                padding: 5px 10px;
+                border-radius: 20px;
+                font-size: 12px;
+                margin-bottom: 10px;
+            }   
+
+            .precio{
+                font-size: 24px;
+                font-weight: bold;
+                color: #16a34a;
+                margin: 10px 0;
+            }
+
+            .estrellas{
+                color: gold;
+                margin: 10px 0;
+            }
+
+            .btn{
+                display: inline-block;
+                background: #25D366;
+                color: white;
+                padding: 10px 15px;
+                border-radius: 8px;
+                text-decoration: none;
+            }
+
+            /* FOOTER */
+
+            footer{
+                background: #111827;
+                color: white;
+                text-align: centery;
+                padding: 30px;
+            }
+
+            .oculto{
+                display: none;
+            }
+
+        </style>
+    </head>
+
+    <body>
+        <header>
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <h1 class="titulo-principal">RAMBO SHOP</h1>
+            <p class="subtitulo">Tenis, Perfumes y Gorras Premium</p>
+            <p class="slogan">Calidad garantizada</p>
+            <a href="#productos" class="hero-btn">Catalogo Abajo
+                👇
+            </a>
+        </header>
+
+        <div class="contenedor-buscador">
+        <input type="text" id="buscador" placeholder="Buscar productos...">
+        </div>
+
+
+        <div class="categorias">
+            <button class="tenis" onclick="mostrar('tenis')">👟 Tenis</button>
+            
+            <button class="perfumes" onclick="mostrar('perfumes')">🌟 Perfumes</button>
+
+            <button class="gorras" onclick="mostrar('gorras')">🧢 Gorras</button>
+        </div>
+
+        <!-- TENIS-->
+
+        <div id="tenis" class="contenedor">
+
+        <div class="card producto">
+        <img src="./adidas.JPG" onclick="ampliarImagen(this.src)">
+        <div class="info">
+        <h3>NIKE</h3>
+        <span class="badge">DISPONIBLE</span>
+        <div class="estrellas">⭐⭐⭐⭐⭐</div>
+        <div class="precio">$1,500</div>
+        <a href="https://wa.me/8715139491?text=Hola,%20me%20interesa%20el%20producto" class="btn" target="_blank">WhatsApp</a>
+        </div>
+        </div>
+
+        <div class="card producto">
+        <img src="./IMG_2523.PNG" onclick="ampliarImagen(this.src)">
+        <div class="info">
+        <h3>NIKE</h3>
+        <span class="badge">DISPONIBLE</span>
+        <div class="estrellas">⭐⭐⭐⭐⭐</div>
+        <div class="precio">$1,500</div>
+        <a href="https://wa.me/8715139491?text=Hola,%20me%20interesa%20el%20producto" class="btn" target="_blank">WhatsApp</a>
+        </div>
+        </div>
+
+        <div class="card producto">
+        <img src="./IMG_2524.JPG" onclick="ampliarImagen(this.src)">
+        <div class="info">
+        <h3>NIKE</h3>
+        <span class="badge">DISPONIBLE</span>
+        <div class="estrellas">⭐⭐⭐⭐⭐</div>
+        <div class="precio">$1,500</div>
+        <a href="https://wa.me/8715139491?text=Hola,%20me%20interesa%20el%20producto" class="btn" target="_blank">WhatsApp</a>
+        </div>
+        </div>
+
+        <div class="card producto" onclick="ampliarImagen(this.src)">
+        <img src="./IMG_2525.JPG">
+        <div class="info">
+        <h3>NIKE</h3>
+        <span class="badge">DISPONIBLE</span>
+        <div class="estrellas">⭐⭐⭐⭐⭐</div>
+        <div class="precio">$1,500</div>
+        <a href="https://wa.me/8715139491?text=Hola,%20me%20interesa%20el%20producto" class="btn" target="_blank">WhatsApp</a>
+        </div>
+        </div>
+
+        <div class="card producto">
+        <img src="./IMG_2526.JPG" onclick="ampliarImagen(this.src)">
+        <div class="info">
+        <h3>NIKE</h3>
+        <span class="badge">DISPONIBLE</span>
+        <div class="estrellas">⭐⭐⭐⭐⭐</div>
+        <div class="precio">$1,500</div>
+        <a href="https://wa.me/8715139491?text=Hola,%20me%20interesa%20el%20producto" class="btn" target="_blank">WhatsApp</a>
+        </div>
+        </div>
+
+        <div class="card producto">
+        <img src="IMG_2527.JPG" onclick="ampliarImagen(this.src)">
+        <div class="info">
+        <h3>NIKE</h3>
+        <span class="badge">DISPONIBLE</span>
+        <div class="estrellas">⭐⭐⭐⭐⭐</div>
+        <div class="precio">$1,500</div>
+        <a href="https://wa.me/8715139491?text=Hola,%20me%20interesa%20el%20producto" class="btn" target="_blank">WhatsApp</a>
+        </div>
+        </div>
+
+        <div class="card producto">
+        <img src="IMG_2528.JPG" onclick="ampliarImagen(this.src)">
+        <div class="info">
+        <h3>NIKE</h3>
+        <span class="badge">DISPONIBLE</span>
+        <div class="estrellas">⭐⭐⭐⭐⭐</div>
+        <div class="precio">$1,500</div>
+        <a href="https://wa.me/8715139491?text=Hola,%20me%20interesa%20el%20producto" class="btn" target="_blank">WhatsApp</a>
+        </div>
+        </div>
+
+        <div class="card producto">
+        <img src="IMG_2529.JPG" onclick="ampliarImagen(this.src)">
+        <div class="info">
+        <h3>NIKE</h3>
+        <span class="badge">DISPONIBLE</span>
+        <div class="estrellas">⭐⭐⭐⭐⭐</div>
+        <div class="precio">$1,500</div>
+        <a href="https://wa.me/8715139491?text=Hola,%20me%20interesa%20el%20producto" class="btn" target="_blank">WhatsApp</a>
+        </div>
+        </div>
+
+        <div class="card producto">
+        <img src="IMG_2530.JPG" onclick="ampliarImagen(this.src)">
+        <div class="info">
+        <h3>NIKE</h3>
+        <span class="badge">DISPONIBLE</span>
+        <div class="estrellas">⭐⭐⭐⭐⭐</div>
+        <div class="precio">$1,500</div>
+        <a href="https://wa.me/8715139491?text=Hola,%20me%20interesa%20el%20producto" class="btn" target="_blank">WhatsApp</a>
+        </div>
+        </div>
+
+        <div class="card producto">
+        <img src="IMG_2531.PNG" onclick="ampliarImagen(this.src)">
+        <div class="info">
+        <h3>NIKE</h3>
+        <span class="badge">DISPONIBLE</span>
+        <div class="estrellas">⭐⭐⭐⭐⭐</div>
+        <div class="precio">$1,500</div>
+        <a href="https://wa.me/8715139491?text=Hola,%20me%20interesa%20el%20producto" class="btn" target="_blank">WhatsApp</a>
+        </div>
+        </div>
+
+        <div class="card producto">
+        <img src="IMG_2532.PNG" onclick="ampliarImagen(this.src)">
+        <div class="info">
+        <h3>NIKE</h3>
+        <span class="badge">DISPONIBLE</span>
+        <div class="estrellas">⭐⭐⭐⭐⭐</div>
+        <div class="precio">$1,500</div>
+        <a href="https://wa.me/8715139491?text=Hola,%20me%20interesa%20el%20producto" class="btn" target="_blank">WhatsApp</a>
+        </div>
+        </div>
+
+        <div class="card producto">
+        <img src="IMG_2533.JPG" onclick="ampliarImagen(this.src)">
+        <div class="info">
+        <h3>NIKE</h3>
+        <span class="badge">DISPONIBLE</span>
+        <div class="estrellas">⭐⭐⭐⭐⭐</div>
+        <div class="precio">$1,500</div>
+        <a href="https://wa.me/8715139491?text=Hola,%20me%20interesa%20el%20producto" class="btn" target="_blank">WhatsApp</a>
+        </div>
+        </div>
+
+        <div class="card producto">
+        <img src="IMG_2534.JPG" onclick="ampliarImagen(this.src)">
+        <div class="info">
+        <h3>NIKE</h3>
+        <span class="badge">DISPONIBLE</span>
+        <div class="estrellas">⭐⭐⭐⭐⭐</div>
+        <div class="precio">$1,500</div>
+        <a href="https://wa.me/8715139491?text=Hola,%20me%20interesa%20el%20producto" class="btn" target="_blank">WhatsApp</a>
+        </div>
+        </div>
+
+        <div class="card producto">
+        <img src="IMG_2535.JPG" onclick="ampliarImagen(this.src)">
+        <div class="info">
+        <h3>NIKE</h3>
+        <span class="badge">DISPONIBLE</span>
+        <div class="estrellas">⭐⭐⭐⭐⭐</div>
+        <div class="precio">$1,500</div>
+        <a href="https://wa.me/8715139491?text=Hola,%20me%20interesa%20el%20producto" class="btn" target="_blank">WhatsApp</a>
+        </div>
+        </div>
+
+        <div class="card producto">
+        <img src="./adidas.JPG" onclick="ampliarImagen(this.src)">
+        <div class="info">
+        <h3>NIKE</h3>
+        <span class="badge">DISPONIBLE</span>
+        <div class="estrellas">⭐⭐⭐⭐⭐</div>
+        <div class="precio">$1,500</div>
+        <a href="https://wa.me/8715139491?text=Hola,%20me%20interesa%20el%20producto" class="btn" target="_blank">WhatsApp</a>
+        </div>
+        </div>
+
+        <div class="card producto">
+        <img src="./adidas.JPG" onclick="ampliarImagen(this.src)">
+        <div class="info">
+        <h3>NIKE</h3>
+        <span class="badge">DISPONIBLE</span>
+        <div class="estrellas">⭐⭐⭐⭐⭐</div>
+        <div class="precio">$1,500</div>
+        <a href="https://wa.me/8715139491?text=Hola,%20me%20interesa%20el%20producto" class="btn" target="_blank">WhatsApp</a>
+        </div>
+        </div>
+
+        <div class="card producto">
+        <img src="./tenis3.JPG" onclick="ampliarImagen(this.src)">
+        <div class="info">
+        <h3>NIKE</h3>
+        <span class="badge">DISPONIBLE</span>
+        <div class="estrellas">⭐⭐⭐⭐⭐</div>
+        <div class="precio">$1,500</div>
+        <a href="https://wa.me/8715139491?text=Hola,%20me%20interesa%20el%20producto" class="btn" target="_blank">WhatsApp</a>
+        </div>
+        </div>
+
+        <div class="card producto">
+        <img src="tenis4.JPG">
+        <div class="info">
+        <h3>NIKE</h3>
+        <span class="badge">DISPONIBLE</span>
+        <div class="estrellas">⭐⭐⭐⭐⭐</div>
+        <div class="precio">$1,500</div>
+        <a href="https://wa.me/8715139491?text=Hola,%20me%20interesa%20el%20producto" class="btn" target="_blank">WhatsApp</a>
+        </div>
+        </div>
+
+        <div class="card producto">
+        <img src="tenis4.JPG">
+        <div class="info">
+        <h3>NIKE</h3>
+        <span class="badge">DISPONIBLE</span>
+        <div class="estrellas">⭐⭐⭐⭐⭐</div>
+        <div class="Precio">$1,500</div>
+        <a href="https://wa.me/8715139491?text=Hola,%20me%20interesa%20el%20producto" class="btn" target="_blank">WhatsApp</a>
+        </div>
+        </div>
+
+        <div class="card producto">
+        <img src="tenis4.JPG">
+        <div class="info">
+        <h3>NIKE</h3>
+        <div class="estrellas">⭐⭐⭐⭐⭐</div>
+        <div class="precio">$1,500</div>
+        <a href="#" class="btn">WhatsApp</a>
+        </div>
+        </div>
+
+        <div class="card producto">
+        <img src="tenis4.JPG">
+        <div class="info">
+        <h3>NIKE</h3>
+        <div class="estrellas">⭐⭐⭐⭐⭐</div>
+        <div class="precio">$1,500</div>
+        <a href="#" class="btn">WhatsApp</a>
+        </div>
+        </div>
+
+        <div class="card producto">
+        <img src="tenis4.JPG">
+        <div class="info">
+        <h3>NIKE</h3>
+        <div class="estrellas">⭐⭐⭐⭐⭐</div>
+        <div class="precio">$1,500</div>
+        <a href="#" class="btn">WhatsApp</a>
+        </div>
+        </div>
+
+        </div>
+
+        <!-- PERFUMES -->
+
+        <div id="perfumes" class="contenedor oculto">
+
+        <div class="card producto">
+        <img src="gorra2.JPG">
+        <div class="info">
+        <span class="badge">NUEVO</span>
+        <h3>Invictus</h3>
+        <div class="estrellas">⭐⭐⭐⭐⭐</div>
+        <div class="Precio">$600</div>
+        <a href="#" class="btn">WhatsApp</a>
+        </div>
+        </div>
+
+        <div class="card producto">
+        <img src="https://share.google/tnm3wYrGrPWDmtVcE">
+        <div class="info">
+        <h3>One Million</h3>
+        <div class="estrellas">⭐⭐⭐⭐⭐</div>
+        <div class="precio">$600</div>
+        <a href="#" class="btn">WhatsApp</a>
+        </div>
+        </div>
+
+        </div>
+        
+        <!-- GORRAS -->
+
+        <div id="gorras" class="contenedor oculto">
+
+        <div class="card producto">
+        <img src="gorras1.JPG">
+        <div class="info">
+        <span class="badge">OFERTA</span>
+        <h3>Barbas Hats</h3>
+        <div class="estrellas">⭐⭐⭐⭐⭐</div>
+        <div class="Precio">$1,300</div>
+        <a href="#" class="btn">WhatsApp</a>
+        </div>
+        </div>
+
+        <div class="card producto">
+        <img src="">
+        <div class="info">
+        <h3>Mago</h3>
+        <div class="estrellas">⭐⭐⭐⭐⭐</div>
+        <div class="precio">$1,200</div>
+        <a href="#" class="btn">WhatsApp</a>
+        </div>
+        </div>
+
+        </div>
+
+        <script>
+function mostrar(categoria) {
+    console.log(document.getElementById(categoria));
+
+    document.getElementById("tenis").style.display = "none";
+    document.getElementById("perfumes").style.display = "none";
+    document.getElementById("gorras").style.display = "none";
+
+    document.getElementById(categoria).style.display = "flex";
+}
+</script>
+
+<script>
+const buscador = document.getElementById("buscador");
+
+buscador.addEventListener("keyup", function() {
+
+    let texto = buscador.value.toLowerCase();
+    let productos = document.querySelectorAll(".producto");
+
+    productos.forEach(producto => {
+
+        let titulo = producto.querySelector("h3");
+
+        if (!titulo) return;
+
+        let nombre = titulo.textContent.toLowerCase();
+
+        if (nombre.includes(texto)) {
+            producto.style.display = "";
+        } else {
+            producto.style.display = "none";
+        }
+
+    });
+
+});
+</script>
+
+<script>
+function ampliarImagen(src){
+    document.getElementById("imagenGrande").src = src;
+    document.getElementById("modal").style.display = "flex";
+}
+
+function cerrarImagen(){
+    document.getElementById("modal").style.display = "none";
+}
+</script>
+
+<div id="modal" class="modal" onclick="cerrarImagen()">
+    <img id="imagenGrande">
+</div>
+
+        <footer>
+            <h2>Elite Store</h2>
+            <p>WhatsApp: +52 871 513 9491</p>
+            <p>Facebook / Instagram / Tiktok</p>
+        </footer>
+
+    </body>
+</html> 
